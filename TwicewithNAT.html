@@ -3,8 +3,8 @@
 <title>TwicewithNAT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Bungee&display=swap">
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Bungee&family=Kanit:wght@800&display=swap">
+<link rel="icon" type="images/NatNeu.png" sizes="32x32" href="images/webicon.png">
 
 <style>
 /* Layout: a pastel board-game map. A cat and a dog walk a zig-zag path of five stages while the sky
@@ -182,6 +182,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .askrow{display:flex;gap:14px;align-items:center;justify-content:center;width:100%;min-height:60px}
 .btn.no{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .final{margin:0;font:italic 700 44px/1.2 var(--font-th);color:var(--head);text-shadow:3px 3px 0 var(--peach);animation:wIn 1s ease both}
+.final.gl{font:800 clamp(28px,8vw,40px)/1.25 'Bungee','Kanit','Mali',sans-serif;text-wrap:balance;background:linear-gradient(180deg,#F58AAE,#B79CEC);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 8px 10px rgba(194,79,120,.25))}
 
 .readmsg{max-height:26vh;overflow:auto;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:#fff4f8;color:var(--ink);font:500 15px/1.7 var(--font-th);text-align:left;white-space:pre-wrap;word-break:break-word}
 .readtime{font:700 44px/1 var(--font-th);color:var(--rose);font-variant-numeric:tabular-nums}
@@ -343,7 +344,7 @@ var Q1 = [
    o:[{t:'ชาไทย',c:'#ffb98a', img:'images/Beverage/thaitea_beverage.png'},{t:'ช็อกโกแลตเย็น',c:'#b98a70', img:'images/Beverage/chocolate_beverage.png'},{t:'ณัฏฐ์ฉะลาเต้',c:'#b9e0a8',ok:1, img:'images/Beverage/matcha_beverage.png'},{t:'คาปูชิโน่',c:'#ffd27a', img:'images/Beverage/cappucino_beverage.png'}]},
   /* ข้อนี้ตัวเลือกอื่นเป็นตัวอย่าง แก้เป็นชื่อคาแรคเตอร์จริงได้ */
   {q:'คาแรคเตอร์ของศิลปินที่ชอบที่สุด?',
-   o:[{t:'โออาริ',c:'#cbe4fa', img:'images/Character/ohari_chaarcter.jpg'},{t:'อุณัฏฐ์บัม',c:'#ffe59a',ok:1, img:'images/Character/urakbum_chaarcter.jpg'},{t:'ตัวละคร ข (แก้ได้)',c:'#ffb3cb', img:'images/Character/meong_chaarcter.jpg'},{t:'ตัวละคร ค (แก้ได้)',c:'#dcd0f7', img:'images/Character/jjed_chaarcter.jpg'}]},
+   o:[{t:'โออาริ',c:'#cbe4fa', img:'images/Character/ohari_chaarcter.jpg'},{t:'อุณัฏฐ์บัม',c:'#ffe59a',ok:1, img:'images/Character/urakbum_chaarcter.jpg'},{t:'มองรยงงี่',c:'#ffb3cb', img:'images/Character/meong_chaarcter.jpg'},{t:'เจด',c:'#dcd0f7', img:'images/Character/jjed_chaarcter.jpg'}]},
   {q:'พระเอกที่ชอบที่สุด?',
    o:[{t:'ณัฏฐ์ซูมิ นางิ', img:'images/Anime/ItsuomiNagi.jpg',c:'#dcd0f7',ok:1},{t:'ฟุกุฮาณัฏฐ์ ทามอน', img:'images/Anime/FukuharaTamon.jpg',ok:1},{t:'อากิโกะ ยามาณัฏฐ์', img:'images/Anime/AkitoYamada.jpg',ok:1},{t:'ยูสุณัฏฐ์ ทานิ', img:'images/Anime/YuusukeTani.jpg',c:'#ffb3cb',ok:1}]}
 ];
@@ -573,7 +574,6 @@ var SUN = [[68,12],[70,20],[66,34],[60,48],[50,60],[50,66]];
       '<div class="jar"><div class="jarin" id="jarin"></div><b id="jc">0 / '+total+'</b></div><div class="list">';
     Q3.forEach(function(t, i){ html += '<label class="chk"><input type="checkbox" data-i="'+i+'"><span class="bx"></span><span class="tx">'+t+'</span></label>'; });
       html += '</div>' +
-      '<input class="txt" id="otherTxt" type="text" maxlength="120" placeholder="พิมพ์ตรงนี้ได้เลย" hidden></div>' +
       '<button class="btn" id="q3go" type="button" disabled style="margin-top:14px">ไปต่อ</button>';
     body.innerHTML = html;
     var jar = body.querySelector('#jarin'), jc = body.querySelector('#jc'), go = body.querySelector('#q3go') ;
@@ -717,8 +717,8 @@ var SUN = [[68,12],[70,20],[66,34],[60,48],[50,60],[50,66]];
       yes.style.transform = 'scale('+Math.min(1.5, 1 + dodge*.1).toFixed(2)+')'; buzz(20); }
     no.addEventListener('pointerenter', run); no.addEventListener('pointerdown', run); no.addEventListener('click', run);
     yes.addEventListener('click', function(){
-      buzz([60,40,60,40,200]); setBpm(176);
-     $('#endBox').innerHTML = '</svg><p class="final" style="font-size:44px">ครบจบเซอร์ไพร์สในปีนี้แล้วล่ะ</p><p class="p">ถ้าอยากย้อนคืนสู่เว็บในวันวานปีที่แล้ว<br>ก็คลิกด้านล่างได้เลยจ้า</p><a class="btn alt" href="https://newzkitty.github.io/INATYOU/" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Back to 2025</a>';
+      buzz([60,40,60,40,200]); setBpm(176); mood(0);
+      $('#endBox').innerHTML = '<p class="final gl">ครบจบเซอร์ไพร์ส<br>ในปีนี้แล้วล่ะ</p><p class="p">ถ้าอยากย้อนคืนสู่เว็บในวันวานปีที่แล้ว<br>ก็คลิกด้านล่างได้เลยจ้า</p><a class="btn" href="https://newzkitty.github.io/INATYOU/" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Back to 2025</a>';
       var n = 0, iv = setInterval(function(){ burst(Math.random()*innerWidth, innerHeight*(.2+Math.random()*.45), 26, 'mix'); if(++n > 6) clearInterval(iv); }, 380);
       setTimeout(function(){ setBpm(88) }, 4200);
     });
